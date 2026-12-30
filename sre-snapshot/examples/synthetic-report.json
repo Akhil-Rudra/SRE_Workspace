@@ -1,0 +1,33 @@
+{
+  "window": "5m",
+  "current_end_utc": "2026-01-01T01:00:00+00:00",
+  "baseline_end_utc": "2026-01-01T00:00:00+00:00",
+  "current": {
+    "requests": 1000,
+    "known_statuses": 990,
+    "server_errors": 50,
+    "p95_seconds": 1.8,
+    "status_coverage_pct": 99.0,
+    "server_error_pct": 5.05050505050505,
+    "query_errors": {},
+    "notes": [
+      "Some requests lack a recognized HTTP status."
+    ]
+  },
+  "baseline": {
+    "requests": 1000,
+    "known_statuses": 1000,
+    "server_errors": 3,
+    "p95_seconds": 0.2,
+    "status_coverage_pct": 100.0,
+    "server_error_pct": 0.3,
+    "query_errors": {},
+    "notes": []
+  },
+  "promql": {
+    "requests": "sum(increase(http_requests_total[5m]))",
+    "known_statuses": "sum(increase(http_requests_total{status=~\"[1-5][0-9][0-9]\"}[5m]))",
+    "server_errors": "sum(increase(http_requests_total{status=~\"5[0-9][0-9]\"}[5m]))",
+    "p95_seconds": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))"
+  }
+}
